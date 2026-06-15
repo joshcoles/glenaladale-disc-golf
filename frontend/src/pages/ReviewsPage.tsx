@@ -1,10 +1,22 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import PageHeader from '../components/ui/PageHeader';
+
+const SITE_URL = 'https://glenaladalediscgolf.com';
 import ReviewCard from '../components/reviews/ReviewCard';
 import reviews from '../data/reviews';
 
 const ReviewsPage: React.FC = () => (
   <>
+    <Helmet>
+      <title>Player Reviews | Glenaladale Disc Golf</title>
+      <meta name="description" content="Read what disc golfers say about Glenaladale — one of PEI's top-rated courses. Reviews sourced from UDisc." />
+      <meta property="og:title" content="Player Reviews | Glenaladale Disc Golf" />
+      <meta property="og:description" content="Read what disc golfers say about Glenaladale — one of PEI's top-rated courses. Reviews sourced from UDisc." />
+      <meta property="og:url" content={`${SITE_URL}/reviews`} />
+      <meta property="og:image" content={`${SITE_URL}/4-overhead.webp`} />
+      <link rel="canonical" href={`${SITE_URL}/reviews`} />
+    </Helmet>
     <PageHeader
       title="Player Reviews"
       subtitle="Reviews from UDisc, where disc golfers discover and rate courses around the world."

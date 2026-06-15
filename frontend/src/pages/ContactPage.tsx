@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
+import { Helmet } from 'react-helmet-async';
 import emailjs from '@emailjs/browser';
 import PageHeader from '../components/ui/PageHeader';
 import LoadingSpinner from '../components/ui/LoadingSpinner';
+
+const SITE_URL = 'https://glenaladalediscgolf.com';
 
 type FormState = 'default' | 'processing' | 'success' | 'error';
 
@@ -49,6 +52,15 @@ const ContactPage: React.FC = () => {
 
   return (
     <>
+      <Helmet>
+        <title>Contact | Glenaladale Disc Golf</title>
+        <meta name="description" content="Get in touch with the Glenaladale Disc Golf team. We're happy to answer questions about the course, memberships, leagues, and events." />
+        <meta property="og:title" content="Contact | Glenaladale Disc Golf" />
+        <meta property="og:description" content="Get in touch with the Glenaladale Disc Golf team. We're happy to answer questions about the course, memberships, leagues, and events." />
+        <meta property="og:url" content={`${SITE_URL}/contact`} />
+        <meta property="og:image" content={`${SITE_URL}/4-overhead.webp`} />
+        <link rel="canonical" href={`${SITE_URL}/contact`} />
+      </Helmet>
       <PageHeader
         title="Contact Us"
         subtitle="Questions about the course? We're happy to help."

@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import PageHeader from '../components/ui/PageHeader';
+
+const SITE_URL = 'https://glenaladalediscgolf.com';
 import faq from '../data/faq';
 
 const FAQItem: React.FC<{ question: string; answer: string }> = ({ question, answer }) => {
@@ -38,6 +41,15 @@ const FAQItem: React.FC<{ question: string; answer: string }> = ({ question, ans
 
 const FAQPage: React.FC = () => (
   <>
+    <Helmet>
+      <title>FAQ | Glenaladale Disc Golf</title>
+      <meta name="description" content="Frequently asked questions about Glenaladale Disc Golf — green fees, memberships, course rules, equipment rental, and more." />
+      <meta property="og:title" content="FAQ | Glenaladale Disc Golf" />
+      <meta property="og:description" content="Frequently asked questions about Glenaladale Disc Golf — green fees, memberships, course rules, equipment rental, and more." />
+      <meta property="og:url" content={`${SITE_URL}/faq`} />
+      <meta property="og:image" content={`${SITE_URL}/4-overhead.webp`} />
+      <link rel="canonical" href={`${SITE_URL}/faq`} />
+    </Helmet>
     <PageHeader
       title="Frequently Asked Questions"
       subtitle="Can't find the answer you're looking for? Feel free to reach out."

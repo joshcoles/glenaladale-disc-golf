@@ -1,5 +1,8 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import PageHeader from '../components/ui/PageHeader';
+
+const SITE_URL = 'https://glenaladalediscgolf.com';
 
 const Section: React.FC<{
   title: string;
@@ -52,6 +55,15 @@ const Section: React.FC<{
 
 const AboutPage: React.FC = () => (
   <>
+    <Helmet>
+      <title>About | Glenaladale Disc Golf</title>
+      <meta name="description" content="Learn about Glenaladale Disc Golf — an 18-hole championship course built in 2022 on the historic Glenaladale Estate in Mount Stewart, PEI." />
+      <meta property="og:title" content="About | Glenaladale Disc Golf" />
+      <meta property="og:description" content="Learn about Glenaladale Disc Golf — an 18-hole championship course built in 2022 on the historic Glenaladale Estate in Mount Stewart, PEI." />
+      <meta property="og:url" content={`${SITE_URL}/about`} />
+      <meta property="og:image" content={`${SITE_URL}/4-overhead.webp`} />
+      <link rel="canonical" href={`${SITE_URL}/about`} />
+    </Helmet>
     <PageHeader
       title="About the Course"
       subtitle="Learn more about the origin story of the course, the land on which it stands, and the team behind it."

@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
+import { Helmet } from 'react-helmet-async';
 import PageHeader from '../components/ui/PageHeader';
+
+const SITE_URL = 'https://glenaladalediscgolf.com';
 import HolePhotosSection from '../components/gallery/HolePhotosSection';
 import CourseMapsSection from '../components/gallery/CourseMapsSection';
 import MiscPhotosSection from '../components/gallery/MiscPhotosSection';
@@ -11,6 +14,15 @@ const GalleryPage: React.FC = () => {
 
   return (
     <>
+      <Helmet>
+        <title>Gallery | Glenaladale Disc Golf</title>
+        <meta name="description" content="Browse hole photos and course maps for all 18 holes at Glenaladale Disc Golf Course in Mount Stewart, PEI." />
+        <meta property="og:title" content="Gallery | Glenaladale Disc Golf" />
+        <meta property="og:description" content="Browse hole photos and course maps for all 18 holes at Glenaladale Disc Golf Course in Mount Stewart, PEI." />
+        <meta property="og:url" content={`${SITE_URL}/gallery`} />
+        <meta property="og:image" content={`${SITE_URL}/4-overhead.webp`} />
+        <link rel="canonical" href={`${SITE_URL}/gallery`} />
+      </Helmet>
       <PageHeader
         title="Gallery"
         subtitle="Explore hole photos and detailed course maps for all 18 holes."

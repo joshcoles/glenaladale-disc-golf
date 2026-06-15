@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
+import { Helmet } from 'react-helmet-async';
 import PageHeader from '../components/ui/PageHeader';
 import LoadingSpinner from '../components/ui/LoadingSpinner';
+
+const SITE_URL = 'https://glenaladalediscgolf.com';
 
 type FormState = 'default' | 'processing' | 'success' | 'error';
 
@@ -80,6 +83,15 @@ const MembershipsPage: React.FC = () => {
 
   return (
     <>
+      <Helmet>
+        <title>Memberships | Glenaladale Disc Golf</title>
+        <meta name="description" content="Join Glenaladale Disc Golf with a season membership. Unlimited play, priority access for leagues, and exclusive member benefits." />
+        <meta property="og:title" content="Memberships | Glenaladale Disc Golf" />
+        <meta property="og:description" content="Join Glenaladale Disc Golf with a season membership. Unlimited play, priority access for leagues, and exclusive member benefits." />
+        <meta property="og:url" content={`${SITE_URL}/memberships`} />
+        <meta property="og:image" content={`${SITE_URL}/4-overhead.webp`} />
+        <link rel="canonical" href={`${SITE_URL}/memberships`} />
+      </Helmet>
       <PageHeader
         title="Memberships"
         subtitle={`Register for a ${new Date().getFullYear()} membership and we'll be in touch shortly.`}
